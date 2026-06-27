@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHARCO Motility Series 2026</title>
+    <style>
+        :root {
+            --orange: #ff9e1b;
+            --navy: #172744;
+            --navy-2: #102038;
+            --ink: #182132;
+            --muted: #617086;
+            --line: #dce5ef;
+            --paper: #ffffff;
+            --page: #eef3f7;
+            --teal: #14b8a6;
+            --blue: #0369a1;
+            --soft-orange: #fff4e2;
+            --soft-teal: #eafaf7;
+            --shadow: 0 24px 64px rgba(16, 32, 56, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--page);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(255, 158, 27, 0.14), transparent 20rem),
+                linear-gradient(180deg, #f8fbfd 0, var(--page) 420px, #f7fafc 100%);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 16px 22px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 4px solid var(--orange);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 950;
+            color: var(--navy);
+            letter-spacing: 0;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background:
+                linear-gradient(135deg, var(--orange), #ffc46f 48%, var(--teal) 49%, #0f766e);
+            box-shadow: 0 10px 24px rgba(255, 158, 27, 0.22);
+        }
+
+        .brand span span {
+            color: var(--orange);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .nav a {
+            padding: 9px 11px;
+            border-radius: 7px;
+        }
+
+        .nav a:hover {
+            background: var(--soft-orange);
+            color: var(--navy);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            max-width: 1180px;
+            margin: 0 auto;
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.75fr);
+            gap: 30px;
+            padding: clamp(36px, 6vw, 82px) 22px 34px;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(255, 158, 27, 0.2), transparent 18rem),
+                linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+            color: white;
+            border-radius: 0 0 26px 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            align-self: center;
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            color: #fed7aa;
+            font-size: 0.82rem;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2.35rem, 6vw, 5rem);
+            line-height: 0.98;
+            letter-spacing: 0;
+            font-weight: 950;
+        }
+
+        h1 span {
+            color: var(--orange);
+        }
+
+        .hero-lead {
+            max-width: 650px;
+            margin: 0 0 24px;
+            color: #dbe7f3;
+            font-size: clamp(1rem, 2vw, 1.22rem);
+            font-weight: 650;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            color: var(--navy);
+            background: var(--orange);
+            box-shadow: 0 12px 30px rgba(255, 158, 27, 0.28);
+        }
+
+        .btn-secondary {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .event-facts {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 860px;
+        }
+
+        .fact {
+            padding: 15px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 4px solid var(--orange);
+        }
+
+        .fact strong {
+            display: block;
+            color: #fed7aa;
+            font-size: 0.78rem;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 5px;
+        }
+
+        .fact span {
+            display: block;
+            color: white;
+            font-weight: 750;
+        }
+
+        .hero-art {
+            position: relative;
+            z-index: 1;
+            align-self: stretch;
+            min-height: 390px;
+        }
+
+        .sea {
+            position: absolute;
+            inset: auto 0 0;
+            height: 135px;
+            background:
+                radial-gradient(120px 32px at 12% 72%, rgba(20, 184, 166, 0.22), transparent 72%),
+                radial-gradient(150px 34px at 48% 76%, rgba(255, 255, 255, 0.13), transparent 74%),
+                radial-gradient(160px 34px at 82% 72%, rgba(20, 184, 166, 0.2), transparent 74%);
+        }
+
+        .lighthouse {
+            position: absolute;
+            right: 116px;
+            bottom: 78px;
+            width: 78px;
+            height: 190px;
+            background:
+                linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, 0.18) 22px 28px, transparent 28px),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+            clip-path: polygon(35% 0, 65% 0, 82% 100%, 18% 100%);
+            border-bottom: 10px solid rgba(255, 158, 27, 0.55);
+            filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.22));
+        }
+
+        .lighthouse::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: -48px;
+            width: 140px;
+            height: 54px;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(255, 158, 27, 0.7) 0 9px, rgba(255, 158, 27, 0.2) 10px 32px, transparent 33px),
+                linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            clip-path: polygon(0 42%, 43% 42%, 50% 0, 57% 42%, 100% 42%, 57% 58%, 50% 100%, 43% 58%);
+        }
+
+        .library {
+            position: absolute;
+            right: 0;
+            bottom: 66px;
+            width: 150px;
+            height: 94px;
+            border-radius: 50% 50% 42% 42%;
+            background:
+                repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.25) 0 2px, transparent 2px 9px),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(20, 184, 166, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-bottom: 7px solid rgba(255, 158, 27, 0.38);
+            transform: rotate(-10deg);
+            box-shadow: inset 0 -16px 26px rgba(16, 32, 56, 0.24);
+        }
+
+        .library::before {
+            content: "";
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: -16px;
+            height: 17px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 158, 27, 0.24));
+            transform: skewX(-18deg);
+        }
+
+        .wave-line {
+            position: absolute;
+            left: 16px;
+            right: 8px;
+            bottom: 32px;
+            height: 48px;
+            border-top: 3px solid rgba(20, 184, 166, 0.55);
+            border-radius: 50%;
+            transform: rotate(-4deg);
+        }
+
+        .wave-line::before,
+        .wave-line::after {
+            content: "";
+            position: absolute;
+            left: 34px;
+            right: 0;
+            height: 26px;
+            border-top: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+        }
+
+        .wave-line::before { top: 12px; }
+        .wave-line::after { top: 25px; left: 0; border-color: rgba(255, 158, 27, 0.3); }
+
+        .section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(34px, 5vw, 62px) 22px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 24px;
+            margin-bottom: 22px;
+        }
+
+        .section-kicker {
+            color: var(--orange);
+            font-size: 0.8rem;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(1.45rem, 3vw, 2.25rem);
+            line-height: 1.12;
+            font-weight: 950;
+            letter-spacing: 0;
+        }
+
+        .section-note {
+            max-width: 450px;
+            color: var(--muted);
+            margin: 0;
+            font-weight: 620;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 12px 28px rgba(16, 32, 56, 0.07);
+        }
+
+        .card.accent {
+            border-top: 5px solid var(--orange);
+        }
+
+        .card.teal {
+            border-top: 5px solid var(--teal);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: 1.05rem;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .agenda {
+            display: grid;
+            gap: 12px;
+        }
+
+        .agenda-row {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            gap: 16px;
+            padding: 17px 18px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+        }
+
+        .agenda-time {
+            color: var(--orange);
+            font-weight: 950;
+        }
+
+        .agenda-title {
+            color: var(--navy);
+            font-weight: 900;
+            margin-bottom: 3px;
+        }
+
+        .agenda-sub {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .band {
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            color: white;
+        }
+
+        .band h2 {
+            color: white;
+        }
+
+        .band .section-note,
+        .band .card p {
+            color: #dbe7f3;
+        }
+
+        .band .card {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .faculty {
+            padding: 14px;
+            background: var(--soft-teal);
+            border: 1px solid #bdeee5;
+            border-left: 5px solid var(--teal);
+            border-radius: 8px;
+        }
+
+        .faculty strong {
+            display: block;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .faculty span {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .cta {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 42px 22px 64px;
+        }
+
+        .cta-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+            padding: 26px;
+            border-radius: 12px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--orange);
+            box-shadow: var(--shadow);
+        }
+
+        .cta h2 {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            background: #121d35;
+            font-size: 0.84rem;
+        }
+
+        @media (max-width: 860px) {
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-art {
+                min-height: 210px;
+                opacity: 0.9;
+            }
+
+            .event-facts,
+            .cards,
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head,
+            .cta-panel {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .agenda-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="brand" href="#top" aria-label="PHARCO Motility home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>PHARCO <span>MOTILITY</span></span>
+            </a>
+            <nav class="nav" aria-label="Page sections">
+                <a href="#program">Program</a>
+                <a href="#workshop">Workshop</a>
+                <a href="#faculty">Faculty</a>
+                <a href="#register">Register</a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="hero-copy">
+                    <div class="eyebrow">Moving Across Egypt &bull; 2nd Wave</div>
+                    <h1>PHARCO MOTILITY SERIES <span>2026</span></h1>
+                    <p class="hero-lead">A focused scientific program on upper and lower GI motility disorders, combining expert discussion, clinical perspectives, and hands-on training in Alexandria.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#register">Register Interest</a>
+                        <a class="btn btn-secondary" href="#program">View Program</a>
+                    </div>
+                    <div class="event-facts">
+                        <div class="fact">
+                            <strong>Venue</strong>
+                            <span>Sheraton Montazah Hotel</span>
+                        </div>
+                        <div class="fact">
+                            <strong>Date</strong>
+                            <span>2-3 July 2026</span>
+                        </div>
+                        <div class="fact">
+                            <strong>Director</strong>
+                            <span>Prof. Mohamed Amer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="lighthouse"></div>
+                    <div class="library"></div>
+                    <div class="sea"></div>
+                    <div class="wave-line"></div>
+                </div>
+            </section>
+
+            <section class="section" id="program">
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">Scientific Program</div>
+                        <h2>Day 1 Agenda Highlights</h2>
+                    </div>
+                    <p class="section-note">Upper GI, lower GI, manometry, reflux monitoring, IBS, constipation, anorectal disorders, and expert panel discussions.</p>
+                </div>
+                <div class="agenda">
+                    <div class="agenda-row">
+                        <div class="agenda-time">1:15 - 1:30 PM</div>
+                        <div>
+                            <div class="agenda-title">Inside The Esophagus</div>
+                            <div class="agenda-sub">Anatomy, Physiology & Functional insights</div>
+                        </div>
+                    </div>
+                    <div class="agenda-row">
+                        <div class="agenda-time">2:00 - 2:25 PM</div>
+                        <div>
+                            <div class="agenda-title">Approaches To High-Resolution Manometry</div>
+                            <div class="agenda-sub">Technique, Catheters Types, Indications, Reporting and Clinical Insights</div>
+                        </div>
+                    </div>
+                    <div class="agenda-row">
+                        <div class="agenda-time">3:30 - 3:45 PM</div>
+                        <div>
+                            <div class="agenda-title">A Journey through the Colon</div>
+                            <div class="agenda-sub">Anatomical Landmarks, Physiology of A Dynamic Organ</div>
+                        </div>
+                    </div>
+                    <div class="agenda-row">
+                        <div class="agenda-time">4:00 - 4:20 PM</div>
+                        <div>
+                            <div class="agenda-title">Clinical Approach To A Patient With IBS</div>
+                            <div class="agenda-sub">Focused clinical approach and discussion</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section band" id="workshop">
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">Hands-on Training</div>
+                        <h2>Day 2 Practical Workshop</h2>
+                    </div>
+                    <p class="section-note">Hosted at Al Qabari Specialized Hospital, with protocol review and live case discussion in the endoscopy unit.</p>
+                </div>
+                <div class="cards">
+                    <div class="card accent">
+                        <h3>High-Resolution Manometry Review</h3>
+                        <p>Protocol, preparation, precautions, catheter types, and techniques.</p>
+                    </div>
+                    <div class="card teal">
+                        <h3>Real Cases</h3>
+                        <p>Hands-on case reporting and practical discussion with the workshop instructors.</p>
+                    </div>
+                    <div class="card accent">
+                        <h3>Workshop Team</h3>
+                        <p>Prof. Mohamed Amer, Prof. Enam Ali, Dr. Ahmed Nabil, and Dr. Eman Abdelrahman.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="faculty">
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">Course Faculty</div>
+                        <h2>Expert-Led Clinical Program</h2>
+                    </div>
+                    <p class="section-note">Faculty from Alexandria University, Cairo University, Tanta University, NLI Menoufia, Ain Shams University, and affiliated hospitals.</p>
+                </div>
+                <div class="faculty-grid">
+                    <div class="faculty"><strong>Prof. Mohamed Amer</strong><span>Program Director</span></div>
+                    <div class="faculty"><strong>Dr. Basma Salem</strong><span>Session A Moderator</span></div>
+                    <div class="faculty"><strong>Dr. John Emil</strong><span>Session B Moderator</span></div>
+                    <div class="faculty"><strong>Prof. Enam Ali</strong><span>Workshop Instructor</span></div>
+                    <div class="faculty"><strong>Prof. Naglaa Fathy</strong><span>Upper GI Faculty</span></div>
+                    <div class="faculty"><strong>Prof. Eman Ahmed</strong><span>pH Impedance Faculty</span></div>
+                    <div class="faculty"><strong>Prof. Medhat El Sahhar</strong><span>IBS Session Faculty</span></div>
+                    <div class="faculty"><strong>Prof. Maha El Husseiny</strong><span>Anorectal Manometry Faculty</span></div>
+                </div>
+            </section>
+
+            <section class="cta" id="register">
+                <div class="cta-panel">
+                    <div>
+                        <div class="section-kicker">Registration</div>
+                        <h2>Reserve Your Place</h2>
+                        <p class="section-note">Connect this button to a Google Form, Microsoft Form, or a custom registration page linked to Google Sheets.</p>
+                    </div>
+                    <a class="btn btn-primary" href="#" aria-label="Registration link placeholder">Register Now</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            &copy; 2026 PHARCO &bull; Egyptian Motility Group (EMG) in collaboration with TANZEEM
+        </footer>
+    </div>
+</body>
+</html>
